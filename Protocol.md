@@ -1,0 +1,1 @@
+This page describes the communication protocol between nodes in the Cumulus network.
