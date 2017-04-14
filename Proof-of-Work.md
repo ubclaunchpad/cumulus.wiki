@@ -5,6 +5,7 @@ This page is for discussing and laying out the PoW system in Cumulus. The goal i
 ## Ideas
 * protein folding
 * self-avoiding random walks
+* twin primes
 
 ## Requirements
 * must be easy to find a sufficiently difficult problem in the domain
