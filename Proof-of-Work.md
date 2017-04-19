@@ -14,4 +14,5 @@ This page is for discussing and laying out the PoW system in Cumulus. The goal i
 * each problem must be parametrizable so that it is unfeasible to compute solutions in advance without knowing the parameters
 * a solution must be easily verifiable
 * a solution must be representable with few bits relative to the size of a block
+* solution time must be non-deterministic
 
