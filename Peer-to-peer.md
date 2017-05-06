@@ -16,4 +16,4 @@ Hosts use these multiaddresses to identify each other over the network and store
 A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections to Peers and multiplexes from/to each MultiConnection. Each host will read from and write to a [Stream](https://godoc.org/github.com/libp2p/go-libp2p-net#Stream) to communicate with other peers on the network.
 
 ## Creating a new host
-To create a new host call `cumuluspeer.MakeBasicHost(<a port number of your chosing>)`. Note that passing a negative port number here will cause the port number to wrap around and will still produce a valid host with a valid port number.
+To create a new host call `cumuluspeer.MakeBasicHost(<public IP of host>, <a port number of your chosing>)`. Note that passing a negative port number here will cause the port number to wrap around and will still produce a valid host with a valid port number.
