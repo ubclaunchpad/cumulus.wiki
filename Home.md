@@ -7,6 +7,7 @@ Welcome to the Cumulus wiki!
 - Run `./cumulus -p <host port number> -i <host IP address> -t <multiaddr of peer to connect to>` to connect to an already running peer.
 
 # Useful references
+- Effective Go: https://golang.org/doc/effective_go.html
 - Crypto reference: https://crypto.stanford.edu/~dabo/cryptobook/
 - Crypto-currency technical design: http://bitcoinbook.cs.princeton.edu/
 - Etherium: https://github.com/ethereum/
