@@ -17,5 +17,7 @@ A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections
 
 ## Creating a new host
 To create a new host call 
-```cumuluspeer.MakeBasicHost(<public IP of host>, <a port number of your chosing>)```. 
+```
+cumuluspeer.MakeBasicHost(<public IP of host>, <a port number of your chosing>)
+``` 
 Note that passing a negative port number here will cause the port number to wrap around and will still produce a valid host with a valid port number.
