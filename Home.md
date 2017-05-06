@@ -9,3 +9,4 @@ Welcome to the Cumulus wiki!
 # Useful references
 - Crypto reference: https://crypto.stanford.edu/~dabo/cryptobook/
 - Crypto-currency technical design: http://bitcoinbook.cs.princeton.edu/
+- Etherium: https://github.com/ethereum/
