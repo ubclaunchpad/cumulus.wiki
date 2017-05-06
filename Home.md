@@ -5,3 +5,7 @@ Welcome to the Cumulus wiki!
 - Run `go build` to create executable
 - Run `./cumulus -p <host port number> -i <host IP address>` to listen for incoming connections from other peers.
 - Run `./cumulus -p <host port number> -i <host IP address> -t <multiaddr of peer to connect to>` to connect to an already running peer.
+
+# Useful references
+- Crypto reference: https://crypto.stanford.edu/~dabo/cryptobook/
+- Crypto-currency technical design: http://bitcoinbook.cs.princeton.edu/
