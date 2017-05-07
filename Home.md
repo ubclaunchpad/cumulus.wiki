@@ -5,6 +5,7 @@ Welcome to the Cumulus wiki!
 - Run `go build` to create executable
 - Run `./cumulus -p <host port number> -i <host IP address>` to listen for incoming connections from other peers.
 - Run `./cumulus -p <host port number> -i <host IP address> -t <multiaddr of peer to connect to>` to connect to an already running peer.
+- Pass `-d` to enable debug logging.
 
 # Useful references
 - Effective Go: https://golang.org/doc/effective_go.html
