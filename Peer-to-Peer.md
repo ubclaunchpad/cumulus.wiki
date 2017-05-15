@@ -35,6 +35,8 @@ var (
     RequestChunk = 2
     // Advertise that we have a chunk of the blockchain
     AdvertiseChunk = 3
+    // Send information about a new transaction to another peer
+    Transaction = 4
 )
 
 type Message struct {
@@ -59,4 +61,3 @@ func (s *Subnet) Broadcast(m Message) error
 // Call appropriate routines in response to new messages
 func (s *Subnet) Listen()
 ```
-
