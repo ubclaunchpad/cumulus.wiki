@@ -14,3 +14,49 @@ Hosts use these multiaddresses to identify each other over the network and store
 
 ## Swarm 
 A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections to Peers and multiplexes from/to each MultiConnection. Each host will read from and write to a [Stream](https://godoc.org/github.com/libp2p/go-libp2p-net#Stream) to communicate with other peers on the network.
+
+# High Level Protocol
+
+1.) Set up a Cumulus peer. If no connection addresses are provided we just wait for incoming connections, otherwise we connect to the target peer.
+
+2.) As soon as we have a stream with another peer we request information about the peers it is connected to so we can connect to them or their peers (recursive strategy). There should be an upper bound on the number of peers we are connected to simultaneously.
+
+3.) Send and receive messages with peers over the network. When a peer leaves we notice the stream has been closed and try to connect to another peer to make up for the loss.
+
+# Messages
+```Go
+// Message types
+var (
+    // Send the multiaddress of a peer to another peer
+    PeerInfo = 0
+    // Send information about a block that was just hashed
+    NewBlock = 1
+    // Request chunk of the blockchain from peer
+    RequestChunk = 2
+    // Advertise that we have a chunk of the blockchain
+    AdvertiseChunk = 3
+)
+
+type Message struct {
+    msgType uint32
+    content []byte
+}
+
+func New(content []byte, t uint32) (*Message, error)
+```
+
+# Subnets
+```Go
+// Subnet represents the set of peers a peer is connected to at any given time
+type Subnet struct {
+    peers map[Multiaddr]Stream    
+}
+
+// Broadcast sends information to all peers we are currently connected to
+func (s *Subnet) Broadcast(m Message) error
+
+// Listen listens to all peers we are currently connected to
+// Call appropriate routines in response to new messages
+func (s *Subnet) Listen()
+```
+
