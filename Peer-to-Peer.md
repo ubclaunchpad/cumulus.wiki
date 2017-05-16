@@ -26,7 +26,7 @@ A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections
 # Messages
 ```Go
 // Message types
-var (
+const (
     // Send the multiaddress of a peer to another peer
     PeerInfo = iota
     // Send information about a block that was just hashed
