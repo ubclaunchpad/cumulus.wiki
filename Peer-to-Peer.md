@@ -28,15 +28,15 @@ A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections
 // Message types
 var (
     // Send the multiaddress of a peer to another peer
-    PeerInfo = 0
+    PeerInfo = iota
     // Send information about a block that was just hashed
-    NewBlock = 1
+    NewBlock = iota
     // Request chunk of the blockchain from peer
-    RequestChunk = 2
+    RequestChunk = iota
     // Advertise that we have a chunk of the blockchain
-    AdvertiseChunk = 3
+    AdvertiseChunk = iota
     // Send information about a new transaction to another peer
-    Transaction = 4
+    Transaction = iota
 )
 
 type Message struct {
