@@ -9,5 +9,14 @@ At any time, a Cumulus node can broadcast a transaction to its peers. When recei
 ## Blocks
 When a Cumulus node has completed a PoW problem, it creates a new block and broadcasts it to its peers. Similarly to transactions, nodes should relay completed blocks to their peers.
 
-## Heartbeat
-Nodes should send a heartbeat message periodically to each of their peers. If a node fails to receive a heartbeat from one of its peers, it should open a connection to a new peer.
+# Message Types
+
+## Connect
+
+## PeerInfo
+
+## Chunk
+
+## Transaction
+
+## NewBlock
