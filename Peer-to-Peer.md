@@ -27,37 +27,65 @@ A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections
 ```Go
 // Message types
 const (
-    // Send the multiaddress of a peer to another peer
-    PeerInfo = iota
-    // Send information about a block that was just hashed
-    NewBlock = iota
-    // Request chunk of the blockchain from peer
-    RequestChunk = iota
-    // Advertise that we have a chunk of the blockchain
-    AdvertiseChunk = iota
-    // Send information about a new transaction to another peer
-    Transaction = iota
+	// Send the multiaddress of a peer to another peer
+	PeerInfo = iota
+	// Request addressess of peers in the remote peer's subnet
+	RequestPeerInfo = iota
+	// Send information about a block that was just hashed
+	NewBlock = iota
+	// Request chunk of the blockchain from peer
+	RequestChunk = iota
+	// Advertise that we have a chunk of the blockchain
+	AdvertiseChunk = iota
+	// Send information about a new transaction to another peer
+	Transaction = iota
 )
 
+// Message is a container for information and its type that is
+// sent between Cumulus peers.
 type Message struct {
-    msgType uint32
-    content []byte
+	msgType int
+	content []byte
 }
 
-func New(content []byte, t uint32) (*Message, error)
+// New returns a pointer to a message initialized with a byte array
+// of content and a message type, or an error if the type is not one
+// of those defined above.
+func New(c []byte, t int) (*Message, error)
 ```
 
 # Subnets
 ```Go
 // Subnet represents the set of peers a peer is connected to at any given time
 type Subnet struct {
-    peers map[Multiaddr]Stream    
+	peers    map[ma.Multiaddr]net.Stream
+	maxPeers uint16
+	numPeers uint16
 }
 
+// New returns a pointer to an empty Subnet with the given maxPeers.
+func New(maxPeers uint16) *Subnet
+
+// AddPeer adds a peer's multiaddress and the corresponding stream between the
+// local peer and the remote peer to the subnet. If the subnet is already
+// full, or the multiaddress is not valid, returns error.
+func (sn *Subnet) AddPeer(mAddr ma.Multiaddr, stream net.Stream) error
+
+// RemovePeer removes the mapping with the key mAddr from the subnet if it
+// exists.
+func (sn *Subnet) RemovePeer(mAddr ma.Multiaddr)
+
+// isFull returns true if the number of peers in the sunbet is at or over the
+// limit set for that subnet, otherwise returns false.
+func (sn *Subnet) isFull() bool
+
+// Multiaddrs returns a list of all multiaddresses contined in this subnet
+func (sn *Subnet) Multiaddrs() []ma.Multiaddr
+
 // Broadcast sends information to all peers we are currently connected to
-func (s *Subnet) Broadcast(m Message) error
+func (sn *Subnet) Broadcast(m msg.Message) error
 
 // Listen listens to all peers we are currently connected to
 // Call appropriate routines in response to new messages
-func (s *Subnet) Listen()
+func (sn *Subnet) Listen()
 ```
