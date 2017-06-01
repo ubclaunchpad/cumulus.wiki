@@ -2,7 +2,7 @@ Key to any cryptocurrency is the transaction validation. Alice must be able to s
 
 ### Transaction Rules
 
-+ A transaction must reference it's own input block (`Input`) and input transaction (`Hash`). 
++ A transaction must reference an existing input transaction `Hash` in an input block `Input`.
 > Cumulus coins are immutable; therefore a transaction consumes input coins and produces output coins. A transaction's `Input` is a reference to the `Block` in which it's input currency was generated, a transactions `Hash` is the result of hashing the input transaction itself. If the `Input` block contains no transaction hashing to `Hash`, the transaction is considered invalid.
 
 + A transaction's inputs must sum to it's outputs, less the transaction fee.
