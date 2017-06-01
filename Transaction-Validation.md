@@ -1,4 +1,4 @@
-Key to any cryptocurrency is the block and transaction validation. Alice must be able to spend her coins, but she must not be allowed to spend them twice. We have devised several rules to validate a `Transaction`.
+Key to any cryptocurrency is the transaction validation. Alice must be able to spend her coins, but she must not be allowed to spend them twice. We have devised several rules to validate a `Transaction`.
 
 ### Transaction Rules
 
