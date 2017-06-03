@@ -23,69 +23,11 @@ A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections
 
 3.) Send and receive messages with peers over the network. When a peer leaves we notice the stream has been closed and try to connect to another peer to make up for the loss.
 
-# Messages
-```Go
-// Message types
-const (
-	// Send the multiaddress of a peer to another peer
-	PeerInfo = iota
-	// Request addressess of peers in the remote peer's subnet
-	RequestPeerInfo = iota
-	// Send information about a block that was just hashed
-	NewBlock = iota
-	// Request chunk of the blockchain from peer
-	RequestChunk = iota
-	// Advertise that we have a chunk of the blockchain
-	AdvertiseChunk = iota
-	// Send information about a new transaction to another peer
-	Transaction = iota
-)
+# Connection and Stream Handling
+## Connecting to a remote peer
+When when make a call like `localpeer.Connect(remotePeerMultiaddr)` we open a stream with a remote peer. This stream then gets passed to a listener that runs as a go routine. The listener routine receives incoming messages over the stream and passes them off to another routine that will respond appropriately based on the type of message we received. 
 
-// Message is a container for information and its type that is
-// sent between Cumulus peers.
-type Message struct {
-	msgType int
-	content []byte
-}
+Requests can be made synchronously or asynchronously using the `Request` function. This function registers a channel on the stream we wish to make the request over. When a response with the same ID as the request we just made is received by the stream's listener it is passed to `handleMessage` which then checks to see which channels are waiting for that response. The response is then sent to the routine that made the original request through the channel it registered. If no response is received within the timeout interval a timeout occurs, and the request must either be made again by the caller of `Request` or be abandoned.
 
-// New returns a pointer to a message initialized with a byte array
-// of content and a message type, or an error if the type is not one
-// of those defined above.
-func New(c []byte, t int) (*Message, error)
-```
-
-# Subnets
-```Go
-// Subnet represents the set of peers a peer is connected to at any given time
-type Subnet struct {
-	peers    map[ma.Multiaddr]net.Stream
-	maxPeers uint16
-	numPeers uint16
-}
-
-// New returns a pointer to an empty Subnet with the given maxPeers.
-func New(maxPeers uint16) *Subnet
-
-// AddPeer adds a peer's multiaddress and the corresponding stream between the
-// local peer and the remote peer to the subnet. If the subnet is already
-// full, or the multiaddress is not valid, returns error.
-func (sn *Subnet) AddPeer(mAddr ma.Multiaddr, stream net.Stream) error
-
-// RemovePeer removes the mapping with the key mAddr from the subnet if it
-// exists.
-func (sn *Subnet) RemovePeer(mAddr ma.Multiaddr)
-
-// isFull returns true if the number of peers in the sunbet is at or over the
-// limit set for that subnet, otherwise returns false.
-func (sn *Subnet) isFull() bool
-
-// Multiaddrs returns a list of all multiaddresses contined in this subnet
-func (sn *Subnet) Multiaddrs() []ma.Multiaddr
-
-// Broadcast sends information to all peers we are currently connected to
-func (sn *Subnet) Broadcast(m msg.Message) error
-
-// Listen listens to all peers we are currently connected to
-// Call appropriate routines in response to new messages
-func (sn *Subnet) Listen()
-```
+## Remote peer connects to local peer
+When a remote peer opens a stream with our local peer the stream is passed to the `Receive` function (or whichever function is registered as the local peer's `StreamHandler`. `Receive` will store the remote peer's `Multiaddr`, add it to the `Subnet` (if it's not full), and start a listener routine to handle incoming messages over the stream.
