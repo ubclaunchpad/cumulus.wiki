@@ -11,12 +11,14 @@ When a Cumulus node has completed a PoW problem, it creates a new block and broa
 
 # Message Types
 
-## Connect
+## Request/Response
 
-## PeerInfo
+We can request:
+* PeerInfo
+* Block (by block number)
 
-## Chunk
+## Push
 
-## Transaction
-
-## NewBlock
+We can push:
+* transactions
+* blocks
