@@ -20,7 +20,11 @@ Each new connection will be handled using the `ConnectionHandler`. The `Connecti
 
 `Dispatch()` is started as a goroutine by `ConnectionHandler` after the `Peer` is created. It listens on the peer's connection for incoming messages and handles them depending on their type (`Push`/`Request`/`Response`).
 
+#### Push Messages
+
 `Push` messages contain resources (either `Transaction`s or `Block`s), and do not require responses. Any `Push` messages received by the dispatcher are handled by the `PushHandler` that is set on the peer receiving the message with either `peer.SetDefaultPushhandler()` or `p.SetPushhandler()`. If no `PushHandler` is registered for the peer receiving the `Push` message it gets dropped. `Push` messages can be sent to individual peers when new transactions arrive or blocks are added to the blockchain using `p.Push()`, or they can be broadcast to every peer we are connected to using `Broadcast()`.
+
+#### Request and Response Messages
 
 `Request` messages are the mechanism by which Cumulus nodes request `Block`s and addresses of peers we can connect to, and require responses. Any `Request` messages received by the dispatcher are handled by the `RequestHandler` that is set on the peer receiving the message with either `peer.SetDefaultRequesthandler()` or `p.SetRequesthandler()`. If no `RequestHandler` is registered for the peer receiving the `Request` message it gets dropped. The `RequestHandler` will return a `Response` with an ID that matches that of the received request, and will contain either a `ProtocolError` or the requested resource.
 
