@@ -1,33 +1,28 @@
-# Basic Host
-A [Basic Host](https://godoc.org/github.com/libp2p/go-libp2p/p2p/host/basic) has a [Multiaddress](https://godoc.org/github.com/multiformats/go-multiaddr) and communicates with peers over the network through an interface called a Swarm. 
-
-## Host Multiaddresses
-The host multiaddress takes the form
-```
-/ip4/<public IP address>/tcp/<TCP port>/ipfs/<unique host ID>
-```
-and might look something like this:
-```
-/ip4/127.0.0.1/tcp/8000/ipfs/QmX6P3zJ9DhmW8nqMiC4gj7mMMi7YS7gGt9AWEMh6SrYWT
-```
-Hosts use these multiaddresses to identify each other over the network and store their own and their peers' addresses in a [Peerstore](https://godoc.org/github.com/libp2p/go-libp2p-peerstore).
-
-## Swarm 
-A [Swarm](https://godoc.org/github.com/libp2p/go-libp2p-swarm) holds connections to Peers and multiplexes from/to each MultiConnection. Each host will read from and write to a [Stream](https://godoc.org/github.com/libp2p/go-libp2p-net#Stream) to communicate with other peers on the network.
-
 # High Level Protocol
 
 1.) Set up a Cumulus peer. If no connection addresses are provided we just wait for incoming connections, otherwise we connect to the target peer.
 
-2.) As soon as we have a stream with another peer we request information about the peers it is connected to so we can connect to them or their peers (recursive strategy). There should be an upper bound on the number of peers we are connected to simultaneously.
+2.) As soon as we have a connection with another peer we request information about the peers it is connected to so we can connect to them or their peers (recursive strategy). There is an upper bound on the number of peers we are connected to simultaneously and `MaintainConnections` will keep us as close to the MaxPeers limit as possible.
 
-3.) Send and receive messages with peers over the network. When a peer leaves we notice the stream has been closed and try to connect to another peer to make up for the loss.
+3.) Send and receive messages with peers over the network. When a peer leaves we notice the connection has been closed and try to connect to another peer to make up for the loss.
 
-# Connection and Stream Handling
-## Connecting to a remote peer
-When when make a call like `localpeer.Connect(remotePeerMultiaddr)` we open a stream with a remote peer. This stream then gets passed to a listener that runs as a go routine. The listener routine receives incoming messages over the stream and passes them off to another routine that will respond appropriately based on the type of message we received. 
+## Peer
 
-Requests can be made synchronously or asynchronously using the `Request` function. This function registers a channel on the stream we wish to make the request over. When a response with the same ID as the request we just made is received by the stream's listener it is passed to `handleMessage` which then checks to see which channels are waiting for that response. The response is then sent to the routine that made the original request through the channel it registered. If no response is received within the timeout interval a timeout occurs, and the request must either be made again by the caller of `Request` or be abandoned.
+A Peer is basically just a wrapper around a TCP connection, so each Peer acts as an interface to another Cumulus node on the network. 
 
-## Remote peer connects to local peer
-When a remote peer opens a stream with our local peer the stream is passed to the `Receive` function (or whichever function is registered as the local peer's `StreamHandler`. `Receive` will store the remote peer's `Multiaddr`, add it to the `Subnet` (if it's not full), and start a listener routine to handle incoming messages over the stream.
+We start a local peer by simply listening on a given TCP port. When we receive a connection from another peer we open a new TCP connection to communicate with that peer over. See the `conn` package for details.
+
+### ConnectionHandler
+
+Each new connection will be handled using the `ConnectionHandler`. The `ConnectionHandler` will create a `Peer` object and add it to the `PeerStore` where we keep all the `Peer` objects representing our connections with remote Cumulus nodes. Then we start the dispatcher.
+
+### Dispatcher
+
+`Dispatch()` is started as a goroutine by `ConnectionHandler` after the `Peer` is created. It listens on the peer's connection for incoming messages and handles them depending on their type (`Push`/`Request`/`Response`).
+
+`Push` messages contain resources (either `Transaction`s or `Block`s), and do not require responses. Any `Push` messages received by the dispatcher are handled by the `PushHandler` that is set on the peer receiving the message with either `peer.SetDefaultPushhandler()` or `p.SetPushhandler()`. If no `PushHandler` is registered for the peer receiving the `Push` message it gets dropped. `Push` messages can be sent to individual peers when new transactions arrive or blocks are added to the blockchain using `p.Push()`, or they can be broadcast to every peer we are connected to using `Broadcast()`.
+
+`Request` messages are the mechanism by which Cumulus nodes request `Block`s and addresses of peers we can connect to, and require responses. Any `Request` messages received by the dispatcher are handled by the `RequestHandler` that is set on the peer receiving the message with either `peer.SetDefaultRequesthandler()` or `p.SetRequesthandler()`. If no `RequestHandler` is registered for the peer receiving the `Request` message it gets dropped. The `RequestHandler` will return a `Response` with an ID that matches that of the received request, and will contain either a `ProtocolError` or the requested resource.
+
+To send a request we call `p.Request()` with a request message and a response handler. When a response with an ID matching that of the request arrives at the dispatcher for a peer it is passed to the response handler passed to `p.Request()`.
+
