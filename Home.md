@@ -2,7 +2,7 @@ Welcome to the Cumulus wiki!
 
 # Running Cumulus Host
 - Run `make` to install dependencies 
-- Run `./cumulus` to view the manual.
+- Run `./cumulus help` or `./cumulus help [command]` to view the manual.
 
 # Useful references
 - Effective Go: https://golang.org/doc/effective_go.html
