@@ -10,7 +10,7 @@
 
 A Peer is basically just a wrapper around a TCP connection, so each Peer acts as an interface to another Cumulus node on the network. 
 
-We start a local peer by simply listening on a given TCP port. When we receive a connection from another peer we open a new TCP connection to communicate with that peer over. See the `conn` package for details.
+We start a local peer by simply listening on a given TCP port. When we receive a connection from another peer we open a new TCP connection to communicate with that peer over (see the `conn` package for details). Once the connection has been established each node will request peer info from the other, and will respond to the peer info request with the TCP/IP address it's listening on. This exchange happens in `exchangeListenAddrs()`.
 
 ### ConnectionHandler
 
