@@ -20,6 +20,10 @@ Each new connection will be handled using the `ConnectionHandler`. The `Connecti
 
 `Dispatch()` is started as a goroutine by `ConnectionHandler` after the `Peer` is created. It listens on the peer's connection for incoming messages and handles them depending on their type (`Push`/`Request`/`Response`).
 
+### Messages
+
+The concrete type `Message` wraps a payload and its type. The type must always be one of `Request`, `Response`, and `Push`. The `MessagePayload` interface is used to represent these three concrete payload types when returning a payload from the `Read` function in the `msg` package.
+
 #### Push Messages
 
 `Push` messages contain resources (either `Transaction`s or `Block`s), and do not require responses. Any `Push` messages received by the dispatcher are handled by the `PushHandler` that is set on the peer receiving the message with either `peer.SetDefaultPushhandler()` or `p.SetPushhandler()`. If no `PushHandler` is registered for the peer receiving the `Push` message it gets dropped. `Push` messages can be sent to individual peers when new transactions arrive or blocks are added to the blockchain using `p.Push()`, or they can be broadcast to every peer we are connected to using `Broadcast()`.
