@@ -29,3 +29,5 @@ Enter wallet name: my new wallet
 📫  Address: 20b58af1ae1f7640b381a9e62ab9c894dc668685
 >>>
 ```
+
+Think of this generated `Address` as the _location_ of your own personal wallet! You can share it with anyone who wants to send you `cumulus` coins.
