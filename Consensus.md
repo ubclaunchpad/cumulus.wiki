@@ -17,13 +17,21 @@ func VerifyBlock(bc *blockchain.BlockChain, b *blockchain.Block) (bool, BlockCod
 
 # Current
 
-In order to find the current target that the next block header must incorporate, the following function can be used:
+In order to find the current target that the next block header must incorporate, the following function is used:
 
 ```go
 func CurrentTarget() blockchain.Hash {..}
 ```
 
-CurrentTarget() uses the current difficulty and maximum target to find the current target, as current target is the product of max target / current difficulty.
+CurrentTarget() uses the current difficulty and the maximum target in order to find the current target, as the current target is the product of max target / current difficulty.
+
+The current block reward of the blockchain is found using the following function:
+
+```go
+func CurrentBlockReward(bc *blockchain.BlockChain) uint64
+````
+
+CurrentBlockReward() uses the length of the blockchain and the block reward halving rate to find the block reward to be incorporated into the next block header.
 
 # Errors
 
