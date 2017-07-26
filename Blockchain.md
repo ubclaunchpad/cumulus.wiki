@@ -1,5 +1,3 @@
-This page is for high-level design of the blockchain.
-
 ## Transactions
 Transactions are verified and valid transfers of tokens from one wallet to one or many other wallets. To be verified, they must be signed by the sender. To be valid, the amount transferred must not exceed the wallet's balance.
 
