@@ -4,6 +4,12 @@
 
 # Errors
 
+Different errors are returned from 
+```go
+func VerifyTransaction(bc *blockchain.BlockChain, t *blockchain.Transaction) (bool, TransactionCode) {
+```
+
+
 ```go
 // TransactionCode is returned from ValidTransaction.
 type TransactionCode uint32
