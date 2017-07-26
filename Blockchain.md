@@ -4,20 +4,30 @@ This page is for high-level design of the blockchain.
 Transactions are verified and valid transfers of tokens from one wallet to one or many other wallets. To be verified, they must be signed by the sender. To be valid, the amount transferred must not exceed the wallet's balance.
 
 ```go
+// Transaction contains a TxBody and a signature verifying it
 type Transaction struct {
-  input Wallet
-  outputs []Output
-  fee int64
+	TxBody
+	Sig Signature
 }
 
-type Output struct {
-  Wallet
-  quantity int64
+// TxBody contains all relevant information about a transaction
+type TxBody struct {
+	Sender  Address
+	Input   TxHashPointer
+	Outputs []TxOutput
 }
 
-type SignedTransaction struct {
-  Transaction
-  id crypto.Hash
+// TxOutput defines an output to a transaction
+type TxOutput struct {
+	Amount    uint64
+	Recipient Address
+}
+
+// TxHashPointer is a reference to a transaction on the blockchain.
+type TxHashPointer struct {
+	BlockNumber uint32
+	Hash        Hash
+	Index       uint32
 }
 ```
 
@@ -64,4 +74,11 @@ type Block struct {
 ```
 
 ## Blockchain
-The block chain is simply a list of blocks. Since each block contains a hash pointer to the previous block, immutability is preserved. To increase validation time of individual blocks, we use a Merkle tree structure where the blocks are the leaves and each intermediary node contains a hash pointer to its children. This allows O(log(n)) block verification.
+The block chain is simply a list of blocks. Since each block contains a hash pointer to the previous block, immutability is preserved.
+
+### Genesis Block
+The Genesis block is the first block in the blockchain. The genesis block conforms to the following properties:
+* The block number is equal to 0.
+* The block is in the 0th position of the blockchain.
+* The hash pointer to the last block is equal to 0.
+* There is only one transaction in the block, the CloudBase transaction that awards the miner with the block reward.
