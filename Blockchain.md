@@ -29,21 +29,38 @@ type Wallet crypto.PublicKey
 ```
 
 ## Block
-A block is a set of transactions and a header. The header contains a hash pointer to the previous block, the solution to that block's PoW puzzle, a PoW puzzle for the next block, and the miner's wallet.
+A block is a set of transactions and a header. The header contains the following fields:
+* A block number representing the block's position in the Blockchain.
+* A hash pointer to the previous block in the Blockchain.
+* The target, which is the number that the proof of work function must hash a number less than.
+* The current time represented as the number of seconds elapsed since January 1, 1970 UTC.
+* A nonce, which is incremented by 1 upon each iteration of the proof of work function.
+* An extra data byte array that can be filled with any data the miner wishes to include.
 
 ```go
-type Block struct {
-  timeStamp time.Time
-  miner Wallet
-  lastBlock crypto.Hash
-  puzzleSol PuzzleSolution
-  nextPuzzle Puzzle
-  transactions []Transaction
+// BlockHeader contains metadata about a block
+type BlockHeader struct {
+	// BlockNumber is the position of the block within the blockchain
+	BlockNumber uint32
+	// LastBlock is the hash of the previous block
+	LastBlock Hash
+	// Target is the current target
+	Target Hash
+	// Time is represented as the number of seconds elapsed
+	// since January 1, 1970 UTC. It increments every second when mining.
+	Time uint32
+	// Nonce starts at 0 and increments by 1 for every hash when mining
+	Nonce uint64
+	// ExtraData is an extra field that can be filled with arbitrary data to
+	// be stored in the block
+	ExtraData []byte
 }
 
-type Puzzle struct { ... } // not sure yet
-
-type PuzzleSolution struct { ... } // not sure yet
+// Block represents a block in the blockchain. Contains transactions and header metadata.
+type Block struct {
+	BlockHeader
+	Transactions []*Transaction
+}
 ```
 
 ## Blockchain
