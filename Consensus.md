@@ -37,7 +37,7 @@ CurrentBlockReward() uses the length of the blockchain and the block reward halv
 
 # Errors
 
-The following uint32 types represent the error codes returned from VerifyTransaction, VerifyCloudBase, VerifyGenesisBlock, and VerifyBlock respectively.
+The following uint32 types represent the error codes returned from VerifyTransaction(), VerifyCloudBase(), VerifyGenesisBlock(), and VerifyBlock() respectively.
 
 ```go
 type TransactionCode uint32
