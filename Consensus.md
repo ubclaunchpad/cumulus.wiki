@@ -30,7 +30,7 @@ CurrentTarget() uses the current difficulty and the maximum target in order to f
 The current block reward of the blockchain is found using the following function:
 
 ```go
-func CurrentBlockReward(bc *blockchain.BlockChain) uint64
+func CurrentBlockReward(bc *blockchain.BlockChain) uint64 {...}
 ````
 
 CurrentBlockReward() uses the length of the blockchain and the block reward halving rate to find the block reward to be incorporated into the next block header.
