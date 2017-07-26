@@ -31,6 +31,7 @@ type TxHashPointer struct {
 
 ### CloudBase Transactions
 A CloudBase transaction is the first transaction in the list of transactions within a block. It is unique in that it is the transaction that awards a miner with the block reward. The CloudBase transaction conforms to the following properties:
+* The sender is set to nil.
 * All fields that represent the input to the transaction within the TxHashPointer are set to 0.
 * There is only one output in the list of outputs within the transaction.
 * The Amount in the output is set to the block reward calculated for that block, and the Recipient is set to the address of the miner that mined that block.
