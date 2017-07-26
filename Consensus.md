@@ -4,11 +4,14 @@ Consensus contains functions used to verify transactions, CloudBase transactions
 
 ```go
 func VerifyTransaction(bc *blockchain.BlockChain, t *blockchain.Transaction) (bool, TransactionCode)
-
+```
+```go
 func VerifyCloudBase(bc *blockchain.BlockChain, t *blockchain.Transaction) (bool, CloudBaseTransactionCode)
-
+```
+```go
 func VerifyGenesisBlock(bc *blockchain.BlockChain, gb *blockchain.Block) (bool, GenesisBlockCode)
-
+```
+```go
 func VerifyBlock(bc *blockchain.BlockChain, b *blockchain.Block) (bool, BlockCode)
 ```
 
