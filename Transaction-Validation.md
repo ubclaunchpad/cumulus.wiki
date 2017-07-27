@@ -7,7 +7,7 @@ Key to any cryptocurrency is the transaction validation. Alice must be able to s
 
 + A transaction's inputs must sum to it's outputs, less the transaction fee.
 
-+ A transaction must be signed with the public key of the `Wallet`.
++ A transaction must be signed with the private key of the `Wallet`.
 
 + A transaction must not appear in the intervening blocks between the `Input` block and the end of the chain (this is a "respend" attack). 
 > A transaction `t_0` is invalid if it's `Input` has block number `i` and for some block `j > i`, block `j` contains a transaction `t` such that `HashSum(t) = HashSum(t_0)`.
