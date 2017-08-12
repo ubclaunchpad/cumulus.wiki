@@ -23,9 +23,7 @@ You will want to make yourself a wallet. You can do so by using the `create` com
 What would you like to create?
  ❯ Wallet
    Transaction
-Enter wallet name: my new wallet
 💳  New hot wallet created!
-🙋  Name: my new wallet
 📫  Address: 20b58af1ae1f7640b381a9e62ab9c894dc668685
 ✊  Emoji Address: 👍 ⚓️ ⚓️ 🍄 ✊ 🙌 🌵 🍄 🍄 🏃 ✋ 🏃 🕑 ⚓️ 🌷 👍 🚁 🌷 🕑 🌷 👏 🙌 🙌 🙌 🍄 🙌 ✋ ✋ 👍 🍄 ✋ 🌷 🤘 ✌️ 🍖 ☝️ 🌵 🍄 👍 🤘
 >>>
